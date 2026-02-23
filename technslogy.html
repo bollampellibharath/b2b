@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professional Portfolio</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body { background: #0f172a; color: #e5e7eb; scroll-behavior: smooth; }
+    header { position: fixed; top: 0; width: 100%; background: rgba(15,23,42,0.9); padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; }
+    header h1 { color: #38bdf8; }
+    nav a { margin: 0 15px; text-decoration: none; color: #e5e7eb; font-weight: 500; }
+    nav a:hover { color: #38bdf8; }
+
+    section { min-height: 100vh; padding: 120px 60px; }
+    .hero { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .hero h2 { font-size: 3rem; margin-bottom: 10px; }
+    .typing { color: #38bdf8; font-weight: bold; }
+
+    .btn { margin-top: 20px; padding: 12px 30px; background: #38bdf8; border: none; color: #0f172a; font-size: 1rem; cursor: pointer; border-radius: 30px; }
+    .btn:hover { background: #0ea5e9; }
+
+    .skills, .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .card { background: #020617; padding: 25px; border-radius: 15px; transition: transform 0.3s, box-shadow 0.3s; }
+    .card:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(56,189,248,0.3); }
+
+    .progress { background: #1e293b; border-radius: 20px; overflow: hidden; margin-top: 10px; }
+    .progress span { display: block; height: 10px; background: #38bdf8; width: 0; }
+
+    footer { text-align: center; padding: 20px; background: #020617; }
+
+    .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>MyPortfolio</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <h2>Hello, I'm <span class="typing"></span></h2>
+  <p>A passionate Developer building modern web experiences</p>
+  <button class="btn" onclick="scrollToSection('projects')">View My Work</button>
+</section>
+
+<section id="about" class="reveal">
+  <h2>About Me</h2>
+  <p style="margin-top:15px; max-width:700px;">I am a motivated developer with strong skills in web technologies, focused on building interactive, user‑friendly, and performance‑driven applications.</p>
+</section>
+
+<section id="skills" class="reveal">
+  <h2>Skills</h2>
+  <div class="skills" style="margin-top:20px;">
+    <div class="card">HTML & CSS<div class="progress"><span data-width="90%"></span></div></div>
+    <div class="card">JavaScript<div class="progress"><span data-width="85%"></span></div></div>
+    <div class="card">Python<div class="progress"><span data-width="80%"></span></div></div>
+    <div class="card">React<div class="progress"><span data-width="75%"></span></div></div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <h2>Projects</h2>
+  <div class="projects" style="margin-top:20px;">
+    <div class="card">Portfolio Website<br><small>Interactive personal portfolio</small></div>
+    <div class="card">Student Management System<br><small>Python + SQLite</small></div>
+    <div class="card">Weather App<br><small>API based JavaScript app</small></div>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <h2>Contact</h2>
+  <p style="margin-top:10px;">Email: yourname@email.com</p>
+  <p>LinkedIn: linkedin.com/in/yourprofile</p>
+</section>
+
+<footer>
+  <p>© 2026 Your Name. All Rights Reserved.</p>
+</footer>
+
+<script>
+  // Typing Effect
+  const text = "Your Name";
+  let index = 0;
+  function typeEffect() {
+    if (index < text.length) {
+      document.querySelector('.typing').textContent += text.charAt(index);
+      index++;
+      setTimeout(typeEffect, 150);
+    }
+  }
+  typeEffect();
+
+  // Smooth Scroll
+  function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Reveal on Scroll
+  window.addEventListener('scroll', () => {
+    document.querySelectorAll('.reveal').forEach(section => {
+      const top = section.getBoundingClientRect().top;
+      if (top < window.innerHeight - 100) {
+        section.classList.add('active');
+      }
+    });
+  });
+
+  // Skill Progress Animation
+  const skillsObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('span').forEach(bar => {
+          bar.style.width = bar.dataset.width;
+        });
+      }
+    });
+  }, { threshold: 0.5 });
+
+  skillsObserver.observe(document.getElementById('skills'));
+</script>
+
+</body>
+</html>
